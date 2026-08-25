@@ -1,17 +1,13 @@
 import express from 'express';
 import connection from './config/database.js';
-import contactRoute from './routes/contactRoute.js'
+import contactRoute from './routes/contactRoute.js';
 import dotenv from 'dotenv';
-// require('dotenv').config()
 
 const app = express();
 const port = process.env.PORT || 3005;
 
 //database connection
 connection();
-
-// dotenv
-dotenv.config();
 
 // middelware
 app.use(express.static('static'));

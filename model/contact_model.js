@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
+import paginate from "mongoose-paginate-v2";
 
-const schema =new mongoose.Schema({
+const contactSchema =new mongoose.Schema({
     first_name : {
         type: String
     },
@@ -22,4 +23,5 @@ const schema =new mongoose.Schema({
     }
 });
 
-export const User = mongoose.model('User',schema);
+contactSchema.plugin(paginate);
+export const User = mongoose.model('User',contactSchema);

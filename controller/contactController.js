@@ -4,8 +4,24 @@ import mongoose from 'mongoose';
 //show all contact (home)
 export const contacts = async (req, res) => {
     try {
-        const users = await User.find();
-        res.render('home', { users });
+        const options = {
+            page: req.query.page,
+            limit: 5,
+        }
+
+        const users = await User.paginate({}, options);
+        res.render('home', {
+            users: users.docs,
+            totalDocs: 1,
+            limit: users.limit,
+            totalPages: users.totalPages,
+            page: users.page,
+            pagingCounter: users.pagingCounter,
+            hasPrevPage: users.hasPrevPage,
+            hasNextPage: users.hasNextPage,
+            prevPage: users.prevPage,
+            nextPage: users.nextPage
+        });
     } catch (err) {
         res.render('500', { message: err })
     }
@@ -30,15 +46,19 @@ export const addContact = (req, res) => {
 };
 
 // contact POST
-export const addedContact = (req, res) => {
-    const userAdd = User.insertOne({
-        first_name: req.body.first_name,
-        last_name: req.body.last_name,
-        email: req.body.email,
-        phone: req.body.phone,
-        address: req.body.address
-    })
-    res.redirect('/');
+export const addedContact = async (req, res) => {
+    try {
+        await User.insertOne({
+            first_name: req.body.first_name,
+            last_name: req.body.last_name,
+            email: req.body.email,
+            phone: req.body.phone,
+            address: req.body.address
+        });
+        res.redirect('/');
+    } catch (err) {
+        res.send(err);
+    }
 };
 
 // update contact GET
@@ -83,11 +103,11 @@ export const deletedContact = async (req, res) => {
     if (!mongoose.isValidObjectId(req.params.id)) {
         res.render('404', { message: 'Invalid Id' });
     }
-    try{
+    try {
         const id = req.params.id
         await User.findByIdAndDelete({ _id: id });
         res.redirect('/');
-    }catch(err){
-        res.render('500',{message:err});
+    } catch (err) {
+        res.render('500', { message: err });
     }
 }

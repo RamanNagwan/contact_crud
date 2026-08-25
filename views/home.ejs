@@ -27,27 +27,50 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <% let sr = 1;  users.forEach((user)=>{ %>
+                  <%  users.forEach((user)=>{ %>
                     <tr>
-                      <td><%= sr %></td>
+                      <td>
+                        <%= pagingCounter++ %>
+                      </td>
                       <td>
                         <%= user.first_name %>
                       </td>
-                      <td><%= user.last_name %></td>
-                      <td><%= user.email %></td>
-                      <td><%= user.phone %></td>
+                      <td>
+                        <%= user.last_name %>
+                      </td>
+                      <td>
+                        <%= user.email %>
+                      </td>
+                      <td>
+                        <%= user.phone %>
+                      </td>
                       <td width="150">
-                        <a href="/show-contact/<%= user._id %>" class="btn btn-sm btn-circle btn-outline-info" title="Show"><i
-                            class="fa fa-eye"></i></a>
-                        <a href="/update-contact/<%= user._id%>" class="btn btn-sm btn-circle btn-outline-secondary" title="Edit"><i
-                            class="fa fa-edit"></i></a>
-                        <a href="/delete-contact/<%= user._id %>" class="btn btn-sm btn-circle btn-outline-danger" title="Delete"
-                          ><i class="fa fa-times"></i></a>
+                        <a href="/show-contact/<%= user._id %>" class="btn btn-sm btn-circle btn-outline-info"
+                          title="Show"><i class="fa fa-eye"></i></a>
+                        <a href="/update-contact/<%= user._id%>" class="btn btn-sm btn-circle btn-outline-secondary"
+                          title="Edit"><i class="fa fa-edit"></i></a>
+                        <a href="/delete-contact/<%= user._id %>" class="btn btn-sm btn-circle btn-outline-danger"
+                          title="Delete"><i class="fa fa-times"></i></a>
                       </td>
                     </tr>
-                    <% sr++; }) %>
+                    <%  }) %>
                 </tbody>
               </table>
+              <nav aria-label="...">
+                <ul class="pagination justify-content-center">
+                  <li class="page-item <%= hasPrevPage == false ? 'disabled' : '' %>">
+                    <a class="page-link" href="/?page=<%=prevPage%>" tabindex="-1" aria-disabled="true">Previous</a>
+                  </li>
+                    <% for(let i = 1; i<=totalPages; i++){ %>
+                      <li class="page-item <%= page==i ? 'active':'' %>">
+                        <a class="page-link" href="/?page=<%= i%>"><%= i %></a>
+                      </li>
+                   <% } %>
+                  <li class="page-item <%= hasNextPage == false ? 'disabled' : '' %>">
+                    <a class="page-link" href="/?page=<%=nextPage%>">Next</a>
+                  </li>
+                </ul>
+              </nav>
             </div>
           </div>
         </div>
