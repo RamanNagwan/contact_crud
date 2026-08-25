@@ -1,0 +1,36 @@
+<%- include('layout/header')%>
+
+    <!-- content -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header card-title">
+                            <div class="d-flex align-items-center">
+                                <h2 class="mb-0">500 Internal Server Error</h2>
+                                <div class="ml-auto">
+                                    <a href="/" class="btn btn-success"><i class="fa fa-plus-circle"></i>Home Page</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-striped table-hover">
+                                <tbody>
+                                    <tr>
+                                        <% if(message){ %>
+                                            <td><%= message %></td>
+                                        <% }else { %>
+                                            <td>Something went wrong</td>
+                                        <% } %>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('layout/footer')%>
