@@ -1,5 +1,6 @@
 import { User } from '../model/contact_model.js';
 import mongoose from 'mongoose';
+import { body, validationResult } from 'express-validator';
 
 //show all contact (home)
 export const contacts = async (req, res) => {
@@ -42,20 +43,25 @@ export const contact = async (req, res) => {
 
 // contact GET
 export const addContact = (req, res) => {
-    res.render('add-contact');
+    res.render('add-contact', { errors: [] });
 };
 
 // contact POST
 export const addedContact = async (req, res) => {
     try {
-        await User.insertOne({
-            first_name: req.body.first_name,
-            last_name: req.body.last_name,
-            email: req.body.email,
-            phone: req.body.phone,
-            address: req.body.address
-        });
-        res.redirect('/');
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            res.status(400).render('add-contact', { errors:errors.array() });
+        } else {
+            await User.insertOne({
+                first_name: req.body.first_name,
+                last_name: req.body.last_name,
+                email: req.body.email,
+                phone: req.body.phone,
+                address: req.body.address
+            });
+            res.redirect('/');
+        }
     } catch (err) {
         res.send(err);
     }
